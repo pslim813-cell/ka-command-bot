@@ -196,5 +196,18 @@ client.on('interactionCreate', async (interaction) => {
     }
   }
 });
+client.on('guildMemberAdd', async (member) => {
+  const channel = member.guild.systemChannel;
+  if (!channel) return;
+
+  const embed = new EmbedBuilder()
+    .setColor(0x2b2d31)
+    .setTitle('Welcome to KA')
+    .setDescription(`Welcome ${member}`)
+    .setThumbnail(member.user.displayAvatarURL())
+    .setTimestamp();
+
+  await channel.send({ embeds: [embed] }).catch(() => {});
+});
 
 client.login(TOKEN);
